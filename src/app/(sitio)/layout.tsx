@@ -1,35 +1,56 @@
-// Layout de la página pública: usa EXCLUSIVAMENTE el CSS original de Hostinger Builder
-// (sin Tailwind), para que el diseño quede idéntico.
+// Layout de la página pública (rediseño responsive con Tailwind).
 import type { Metadata, Viewport } from "next";
-import "./fuentes.css";
-import "./zyro-raiz.css";
-import "./sitio.css";
+import "./estilos.css";
+import Encabezado from "@/components/sitio/Encabezado";
+import PieDePagina from "@/components/sitio/PieDePagina";
+import WhatsAppFlotante from "@/components/sitio/WhatsAppFlotante";
+import { SITIO } from "@/lib/sitio";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://elreyperuano.com"),
+  metadataBase: new URL(SITIO),
   title: "El Rey Peruano",
-  // El sitio original no tiene favicon (usa uno vacío); se mantiene igual.
-  icons: { icon: "data:;base64,iVBORw0KGgo=" },
+  icons: { icon: "/img/logo-96.webp", apple: "/img/logo-192.webp" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0a0a0a",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "El Rey Peruano",
+  url: SITIO,
+  servesCuisine: "Peruana",
+  telephone: "+593997762634",
+  email: "restauranteelreyperuano@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Av. Tomas de Berlanga E6 _88",
+    addressLocality: "Quito",
+    postalCode: "170501",
+    addressCountry: "EC",
+  },
+  sameAs: [
+    "https://www.facebook.com/profile.php?id=100063753810609",
+    "https://www.tiktok.com/@restauranteelreyperuano",
+  ],
 };
 
 export default function SitioLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <head>
-        {/* CSS original de Hostinger Builder, servido tal cual (sin reprocesar) */}
-        <link rel="stylesheet" href="/css/zyro-1.css" precedence="zyro" />
-        <link rel="stylesheet" href="/css/zyro-2.css" precedence="zyro" />
-      </head>
-      <body>
-        <noscript>
-          <style>{`[data-animation-state]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        {children}
+      <body className="min-h-dvh">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-oro focus:px-4 focus:py-2 focus:text-black">
+          Saltar al contenido
+        </a>
+        <Encabezado />
+        <main id="contenido">{children}</main>
+        <PieDePagina />
+        <WhatsAppFlotante />
       </body>
     </html>
   );

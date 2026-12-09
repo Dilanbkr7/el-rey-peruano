@@ -1,13 +1,18 @@
 # El Rey Peruano · elreyperuano.com en Next.js
 
-Copia **idéntica** del sitio actual de Hostinger Builder (mismo HTML, mismo CSS, mismas fotos y tipografías),
+Sitio de **El Rey Peruano** rediseñado para verse bien en celular, tablet y computadora, con los mismos
+textos, fotos originales, marca (negro y dorado) y pedidos por WhatsApp del sitio de Hostinger Builder,
 más un panel privado en **/admin** donde el dueño **solo puede cambiar precios**.
 
-- Página pública: Next.js 16 + TypeScript. Usa el CSS original de Hostinger, sin Tailwind, para no alterar nada.
+- Página pública: Next.js 16 + TypeScript + Tailwind CSS (diseño responsive propio).
 - Panel /admin: Next.js + Tailwind CSS.
 - Base de datos y login: **Supabase** (plan gratuito).
 - Alojamiento: **Cloudflare Workers** (plan gratuito, permite uso comercial) mediante OpenNext.
-- Imágenes: las **fotos originales** del sitio, optimizadas a **AVIF + WebP** en variantes móvil y desktop.
+- Imágenes: las **fotos originales** del sitio, optimizadas a **AVIF + WebP** en varios tamaños; el navegador
+  descarga solo el que necesita según la pantalla.
+
+> La primera versión (copia idéntica del HTML/CSS de Hostinger) quedó en el historial de git
+> (commit `cc25618`), por si alguna vez hiciera falta volver a ella.
 
 Costo adicional previsto: **$0** dentro de los límites gratuitos de Supabase y Cloudflare.
 
@@ -20,41 +25,41 @@ Costo adicional previsto: **$0** dentro de los límites gratuitos de Supabase y 
 | `src/app/(sitio)/page.tsx` | Página de inicio (`/`) |
 | `src/app/(sitio)/como-ordenar/`, `ubicaciones/`, `contacto/`, `terminos-y-condiciones/` | Páginas informativas |
 | `src/app/(sitio)/ceviches/`, `pollos/`, `criollos/`, `especiales/`, `especialidades/`, `entradas/`, `bebidas/`, `porciones/` | Páginas de menú (con precios dinámicos) |
-| `src/app/(sitio)/layout.tsx` | Layout público: carga el CSS original y las tipografías |
-| `src/app/(sitio)/fuentes.css` | Tipografías (Montserrat, Mulish, Poppins, Open Sans, PT Serif, Playfair) servidas desde `public/fonts` |
-| `src/app/(sitio)/zyro-raiz.css`, `sitio.css` | Variables originales y 2 ajustes mínimos de la migración |
-| `public/css/zyro-1.css`, `zyro-2.css` | CSS **original** de Hostinger Builder, sin modificar |
+| `src/app/(sitio)/layout.tsx` | Layout público: encabezado, pie de página, botón de WhatsApp y datos para Google |
+| `src/app/(sitio)/estilos.css` | Colores, tipografías (Montserrat + Playfair) y estilos base (Tailwind) |
 | `src/app/admin/login/page.tsx` | Inicio de sesión del dueño (`/admin/login`) |
 | `src/app/admin/page.tsx` | Panel de precios (`/admin`), protegido con sesión |
 | `src/app/admin/actions.ts` | Acciones del servidor: login, logout y guardar precios (con validación) |
 | `src/app/admin/admin.css` | Estilos del panel (Tailwind) |
-| `src/components/PaginaClonada.tsx` | Pinta una página original y le pone los precios vigentes |
-| `src/components/SiteBehavior.tsx` | Lo interactivo del sitio: menú hamburguesa, animaciones, formulario, carrito |
+| `src/components/sitio/` | Piezas del sitio público: `Encabezado` (menú y hamburguesa), `PieDePagina`, `PaginaMenu` (platos con precio y botón Pedir), `BandaTitulo`, `Foto` (imágenes optimizadas), `FormPedido` (contacto → WhatsApp), `FormPromo`, `WhatsAppFlotante` |
 | `src/components/PriceEditor.tsx` | Editor de precios del panel |
 | `src/components/LoginForm.tsx` | Formulario de inicio de sesión |
 | `src/lib/precios.ts` | Lee precios de Supabase (si falla, usa los originales) |
+| `src/lib/sitio.ts` | Datos del restaurante (WhatsApp, dirección, horario, redes) y categorías del menú |
+| `src/lib/imagenes.ts` | Lista de imágenes y sus tamaños disponibles |
 | `src/lib/supabase/` | Conexión con Supabase (`config.ts`, `server.ts`) |
-| `src/content/paginas.generated.ts` | HTML de las 13 páginas (generado, no editar a mano) |
-| `src/content/productos.generated.json` | Los 65 productos y precios originales |
-| `public/images/mobile/` y `public/images/desktop/` | Fotos optimizadas (AVIF + WebP) |
+| `src/content/productos.generated.json` | Los 65 platos: nombres, descripciones, orden y precios originales |
+| `public/img/` | Fotos optimizadas (AVIF + WebP, de 96 a 1920 px de ancho) |
 | `public/fonts/` | Tipografías |
 | `supabase/schema.sql` | Tablas, seguridad (RLS) y permiso **solo sobre la columna price** |
 | `supabase/seed.sql` | Productos y precios iniciales |
 | `supabase/instalar-todo.sql` | Todo lo anterior + permiso al dueño, en un solo archivo |
 | `scripts/create-owner.mjs` | Crea la cuenta del dueño en Supabase Auth |
 | `scripts/optimize-images.mjs` | Genera las variantes AVIF/WebP desde las fotos originales |
-| `scripts/clonar/` | Herramientas de la clonación: capturas del sitio original y el convertidor |
 | `wrangler.jsonc`, `open-next.config.ts` | Configuración de Cloudflare Workers |
 | `.env.example` | Plantilla de variables (copiar como `.env.local`) |
 
-El encabezado (Header) y el pie de página (Footer) forman parte del HTML original de cada página,
-por eso no son componentes separados: así se garantiza que queden exactamente iguales.
-
 ### Cómo funcionan los precios
-Cada precio del menú quedó marcado en el HTML como `{{precio:id-del-producto}}`. En cada visita,
-`PaginaClonada` lee los precios de Supabase y los reemplaza, **también dentro de los enlaces de WhatsApp**
-("Hola quiero pedir … - $8.50"). Cuando el dueño guarda un precio, la página lo muestra al instante,
-sin volver a desplegar. Si Supabase no respondiera, se muestran los precios originales.
+Nombres, descripciones y orden de los platos están fijos en `src/content/productos.generated.json`.
+En cada visita, las páginas leen los **precios** de Supabase y los muestran en el menú, en las tarjetas
+"Desde $…" del inicio y **dentro del mensaje de WhatsApp** ("Hola, quiero pedir: … - $8.50").
+Cuando el dueño guarda un precio, la página lo muestra al instante, sin volver a desplegar.
+Si Supabase no respondiera, se muestran los precios originales.
+
+### Formularios
+- **Contacto → "Ordenar ahora"**: abre WhatsApp con nombre, dirección, teléfono y pedido ya escritos.
+  No se guarda nada en ningún servidor.
+- **"Accede a nuestras promociones"** (pie de página): igual que en el sitio original, lleva al menú de ceviches.
 
 ---
 
@@ -142,4 +147,3 @@ Implementada en PostgreSQL (`supabase/schema.sql`) y comprobada con pruebas:
 | `npm run deploy` | Publicar en Cloudflare Workers |
 | `npm run crear-dueno` | Crear/actualizar la cuenta del dueño |
 | `npm run images` | Regenerar imágenes optimizadas (`npm run images -- --force` para rehacerlas todas) |
-| `npm run clonar` | Volver a convertir las capturas del sitio original |

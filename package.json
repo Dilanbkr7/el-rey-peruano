@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "clonar": "node scripts/clonar/convertir.mjs",
     "images": "node scripts/optimize-images.mjs",
     "crear-dueno": "node scripts/create-owner.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

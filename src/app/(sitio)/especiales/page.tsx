@@ -1,8 +1,9 @@
-import PaginaClonada, { metadataDe } from "@/components/PaginaClonada";
+import PaginaMenu from "@/components/sitio/PaginaMenu";
+import { metadatos } from "@/lib/sitio";
 
 export const dynamic = "force-dynamic";
-export const metadata = metadataDe("especiales");
+export const metadata = metadatos("/especiales", "Especiales | El Rey Peruano");
 
-export default function Especiales() {
-  return <PaginaClonada slug="especiales" />;
+export default function Pagina() {
+  return <PaginaMenu slug="especiales" />;
 }

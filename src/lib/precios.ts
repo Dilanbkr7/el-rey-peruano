@@ -50,9 +50,28 @@ export async function obtenerPrecios(): Promise<Record<string, number>> {
 
 export const formatoPrecio = (n: number) => `$${n.toFixed(2)}`;
 
-/** Sustituye las marcas {{precio:id}} del HTML clonado por el precio vigente. */
-export function aplicarPrecios(html: string, precios: Record<string, number>) {
-  return html.replace(/\{\{precio:([a-z0-9-]+)\}\}/g, (marca, id: string) =>
-    id in precios ? formatoPrecio(precios[id]) : marca
-  );
+export type Plato = {
+  id: string;
+  categoria: string;
+  nombre: string;
+  descripcion: string;
+  precio: number;
+};
+
+/**
+ * Catálogo del sitio con el precio vigente. Nombres, descripciones y orden son
+ * fijos (el dueño solo puede cambiar precios); el precio viene de Supabase.
+ */
+export async function obtenerPlatos(): Promise<Plato[]> {
+  const precios = await obtenerPrecios();
+  return productosOriginales
+    .slice()
+    .sort((a, b) => a.orden - b.orden)
+    .map((p) => ({
+      id: p.id,
+      categoria: p.categoria,
+      nombre: p.nombre,
+      descripcion: p.descripcion,
+      precio: precios[p.id] ?? p.precio,
+    }));
 }

@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* Tipografías propias (servidas desde /public/fonts, sin depender de terceros). */
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-ext-JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-JTUSjIg1_i6t8kCHKm459Wlhyw.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/playfair-display-regular.woff2") format("woff2");
+}
+
+@theme {
+  --color-oro: #d2ad5b;
+  --color-oro-claro: #ecd08d;
+  --color-oro-oscuro: #a8823a;
+  --color-fondo: #0a0a0a;
+  --color-panel: #141312;
+  --color-linea: #2a2724;
+  --color-crema: #f4efe4;
+  --color-suave: #b8b0a2;
+  --color-whatsapp: #25d366;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-crema);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-oro);
+    color: #000;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-oro-claro);
+    outline-offset: 3px;
+  }
+}
+
+@utility contenedor {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Títulos con proporción fluida: crecen con la pantalla pero con tope. */
+@utility titulo-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+}
+@utility titulo-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+}
+@utility antetitulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-oro);
+}
+
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility boton-oro {
+  background: var(--color-oro);
+  color: #111;
+  &:hover {
+    background: var(--color-oro-claro);
+  }
+}
+@utility boton-borde {
+  border: 1px solid color-mix(in srgb, var(--color-crema) 35%, transparent);
+  color: var(--color-crema);
+  &:hover {
+    border-color: var(--color-oro);
+    color: var(--color-oro-claro);
+  }
+}
