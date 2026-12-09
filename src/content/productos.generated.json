@@ -1,0 +1,587 @@
+[
+  {
+    "id": "ceviche-mixto",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE MIXTO",
+    "descripcion": "Combinación de mariscos frescos marinados en limón",
+    "precio": 8.5,
+    "orden": 1
+  },
+  {
+    "id": "ceviche-de-mero",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE MERO",
+    "descripcion": "Mero fresco marinado en limón",
+    "precio": 8.5,
+    "orden": 2
+  },
+  {
+    "id": "ceviche-de-corvina",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE CORVINA",
+    "descripcion": "Corvina fresca marinada en limón",
+    "precio": 10.5,
+    "orden": 3
+  },
+  {
+    "id": "ceviche-de-pescado-y-camaron",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE PESCADO Y CAMARÓN",
+    "descripcion": "Mezcla de pescado y camarón en limón",
+    "precio": 9.5,
+    "orden": 4
+  },
+  {
+    "id": "ceviche-de-camaron",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE CAMARÓN",
+    "descripcion": "Camarón fresco marinado en limón",
+    "precio": 10.5,
+    "orden": 5
+  },
+  {
+    "id": "ceviche-de-conchas-negras",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE CONCHAS NEGRAS",
+    "descripcion": "Preparación tradicional disponible fines de semana (viernes, sábado y domingo)",
+    "precio": 9.5,
+    "orden": 6
+  },
+  {
+    "id": "ceviche-de-carretillero",
+    "categoria": "ceviches",
+    "categoria_nombre": "Ceviches",
+    "nombre": "CEVICHE DE CARRETILLERO",
+    "descripcion": "Chicharron mixto, yuca frita y ceviche (mixto/mero)",
+    "precio": 18.5,
+    "orden": 7
+  },
+  {
+    "id": "2-pollos-al-cilindro",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "2 POLLOS AL CILINDRO",
+    "descripcion": "Porción de papas, ensalada, Inca Cola litro y salsas de la casa",
+    "precio": 21.99,
+    "orden": 1
+  },
+  {
+    "id": "pollo-entero",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "POLLO ENTERO",
+    "descripcion": "Porción de papas, ensalada, Inca Cola litro y salsas de la casa",
+    "precio": 12.75,
+    "orden": 2
+  },
+  {
+    "id": "medio-pollo",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "MEDIO POLLO",
+    "descripcion": "Porción de papas, ensalada, Inca Cola litro y salsas de la casa",
+    "precio": 8.75,
+    "orden": 3
+  },
+  {
+    "id": "cuarto-de-pollo",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "1/4 DE POLLO",
+    "descripcion": "Porción individual de pollo al cilindro",
+    "precio": 4.75,
+    "orden": 4
+  },
+  {
+    "id": "octavo-de-pollo",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "1/8 DE POLLO",
+    "descripcion": "Arroz, papas, consomé, ensalada y cola personal",
+    "precio": 3.5,
+    "orden": 5
+  },
+  {
+    "id": "pollo-vacio",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "POLLO VACÍO",
+    "descripcion": "Solo pollo sin acompañamientos",
+    "precio": 9.99,
+    "orden": 6
+  },
+  {
+    "id": "mostrito",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "MOSTRITO",
+    "descripcion": "Arroz chaufa, papas fritas, 1/4 de pollo y cola personal",
+    "precio": 6.75,
+    "orden": 7
+  },
+  {
+    "id": "mini-mostrito",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "MINI MOSTRITO",
+    "descripcion": "Arroz chaufa, papas fritas, porción de pollo y cola personal",
+    "precio": 4.75,
+    "orden": 8
+  },
+  {
+    "id": "papi-pollo",
+    "categoria": "pollos",
+    "categoria_nombre": "Pollos al cilindro",
+    "nombre": "PAPI POLLO",
+    "descripcion": "Papas fritas y porción de pollo",
+    "precio": 2.5,
+    "orden": 9
+  },
+  {
+    "id": "tacu-tacu-con-lomo-saltado",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "TACU TACU CON LOMO SALTADO",
+    "descripcion": "Arroz con frejol y salsa de mariscos",
+    "precio": 9.5,
+    "orden": 1
+  },
+  {
+    "id": "arroz-con-pato",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "ARROZ CON PATO",
+    "descripcion": "Arroz verde, alverjas y ensalada criolla (1/4)",
+    "precio": 12.5,
+    "orden": 2
+  },
+  {
+    "id": "lomo-saltado",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "LOMO SALTADO",
+    "descripcion": "Clásico salteado con carne, cebolla y tomate",
+    "precio": 9.5,
+    "orden": 3
+  },
+  {
+    "id": "chicharron-de-pollo",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "CHICHARRÓN DE POLLO",
+    "descripcion": "Pollo crujiente acompañado de guarnición",
+    "precio": 6.5,
+    "orden": 4
+  },
+  {
+    "id": "pollo-a-la-plancha",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "POLLO A LA PLANCHA",
+    "descripcion": "Pechuga a la plancha con acompañamiento",
+    "precio": 7.5,
+    "orden": 5
+  },
+  {
+    "id": "tallarin-salteado-con-pollo",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "TALLARÍN SALTEADO CON POLLO",
+    "descripcion": "Fideos salteados al estilo oriental con pollo",
+    "precio": 7.5,
+    "orden": 6
+  },
+  {
+    "id": "tallarin-saltado-con-lomo",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "TALLARÍN SALTADO CON LOMO",
+    "descripcion": "Fideos salteados con jugoso lomo",
+    "precio": 9.5,
+    "orden": 7
+  },
+  {
+    "id": "tallarin-saltado-mixto",
+    "categoria": "criollos",
+    "categoria_nombre": "Platos criollos",
+    "nombre": "TALLARÍN SALTADO MIXTO",
+    "descripcion": "Fideos salteados con combinación de carnes",
+    "precio": 9.5,
+    "orden": 8
+  },
+  {
+    "id": "pescado-a-la-plancha",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "PESCADO A LA PLANCHA",
+    "descripcion": "Filete a la plancha con acompañamiento",
+    "precio": 8.5,
+    "orden": 1
+  },
+  {
+    "id": "pescado-frito",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "PESCADO FRITO",
+    "descripcion": "Pescado crujiente acompañado de guarnición",
+    "precio": 8.5,
+    "orden": 2
+  },
+  {
+    "id": "jalea-mixta",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "JALEA MIXTA",
+    "descripcion": "Crujiente combinación de mariscos fritos",
+    "precio": 12.5,
+    "orden": 3
+  },
+  {
+    "id": "chicharron-mixto",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "CHICHARRÓN MIXTO",
+    "descripcion": "Mariscos crujientes acompañados con guarnición",
+    "precio": 12.5,
+    "orden": 4
+  },
+  {
+    "id": "chicharron-de-pescado",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "CHICHARRÓN DE PESCADO",
+    "descripcion": "Pescado crujiente acompañado de guarnición",
+    "precio": 12.5,
+    "orden": 5
+  },
+  {
+    "id": "pescado-apanado",
+    "categoria": "especiales",
+    "categoria_nombre": "Especiales",
+    "nombre": "PESCADO APANADO",
+    "descripcion": "Filete empanizado dorado y crocante",
+    "precio": 8.5,
+    "orden": 6
+  },
+  {
+    "id": "chaufa-de-mariscos",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "CHAUFA DE MARISCOS",
+    "descripcion": "Arroz salteado con variedad de mariscos",
+    "precio": 12.5,
+    "orden": 1
+  },
+  {
+    "id": "chaufa-de-camarones",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "CHAUFA DE CAMARONES",
+    "descripcion": "Arroz salteado con camarones al estilo oriental",
+    "precio": 12.5,
+    "orden": 2
+  },
+  {
+    "id": "arroz-con-conchas-negras",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "ARROZ CON CONCHAS NEGRAS",
+    "descripcion": "Arroz preparado con conchas negras frescas",
+    "precio": 12.5,
+    "orden": 3
+  },
+  {
+    "id": "arroz-con-camaron",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "ARROZ CON CAMARÓN",
+    "descripcion": "Arroz salteado con camarón y especias",
+    "precio": 10.5,
+    "orden": 4
+  },
+  {
+    "id": "picante-de-mariscos",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "PICANTE DE MARISCOS",
+    "descripcion": "Guiso de mariscos en salsa ligeramente picante",
+    "precio": 9.5,
+    "orden": 5
+  },
+  {
+    "id": "arroz-con-mariscos",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "ARROZ CON MARISCOS",
+    "descripcion": "Arroz tradicional con mezcla de mariscos",
+    "precio": 9.5,
+    "orden": 6
+  },
+  {
+    "id": "tacu-tacu-con-salsa-de-mariscos",
+    "categoria": "especialidades",
+    "categoria_nombre": "Especialidades",
+    "nombre": "TACU TACU CON SALSA DE MARISCOS",
+    "descripcion": "Arroz con frejol acompañado de salsa de mariscos",
+    "precio": 9.5,
+    "orden": 7
+  },
+  {
+    "id": "leche-de-tigre",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "LECHE DE TIGRE",
+    "descripcion": "Preparación peruana cítrica y refrescante a base de limón",
+    "precio": 6.5,
+    "orden": 1
+  },
+  {
+    "id": "leche-de-pantera",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "LECHE DE PANTERA",
+    "descripcion": "Versión intensa con mariscos y sabor concentrado",
+    "precio": 6.5,
+    "orden": 2
+  },
+  {
+    "id": "causa-de-camaron",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "CAUSA DE CAMARÓN",
+    "descripcion": "Causa limeña rellena de camarón",
+    "precio": 6.5,
+    "orden": 3
+  },
+  {
+    "id": "causa-de-pollo",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "CAUSA DE POLLO",
+    "descripcion": "Causa limeña rellena de pollo",
+    "precio": 6.5,
+    "orden": 4
+  },
+  {
+    "id": "causa-de-atun",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "CAUSA DE ATÚN",
+    "descripcion": "Causa limeña rellena de atún",
+    "precio": 6.5,
+    "orden": 5
+  },
+  {
+    "id": "papa-a-la-huancaina",
+    "categoria": "entradas",
+    "categoria_nombre": "Entradas",
+    "nombre": "PAPA A LA HUANCAÍNA",
+    "descripcion": "Papas con cremosa salsa de ají amarillo",
+    "precio": 6.5,
+    "orden": 6
+  },
+  {
+    "id": "jarra-de-chicha-morada",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "JARRA DE CHICHA MORADA",
+    "descripcion": "Bebida tradicional peruana de maíz morado",
+    "precio": 5,
+    "orden": 1
+  },
+  {
+    "id": "jarra-de-limonada",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "JARRA DE LIMONADA",
+    "descripcion": "Refrescante limonada natural",
+    "precio": 3.5,
+    "orden": 2
+  },
+  {
+    "id": "jarra-de-maracuya",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "JARRA DE MARACUYÁ",
+    "descripcion": "Bebida tropical de maracuyá",
+    "precio": 4.5,
+    "orden": 3
+  },
+  {
+    "id": "inca-cola-peruana",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "INCA COLA PERUANA",
+    "descripcion": "Gaseosa tradicional del Perú",
+    "precio": 3,
+    "orden": 4
+  },
+  {
+    "id": "gaseosas-personales",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "GASEOSAS PERSONALES",
+    "descripcion": "Coca Cola o Sprite",
+    "precio": 1,
+    "orden": 5
+  },
+  {
+    "id": "pilsener-litro",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "PILSENER (LITRO)",
+    "descripcion": "Cerveza nacional",
+    "precio": 4.5,
+    "orden": 6
+  },
+  {
+    "id": "club-litro",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "CLUB (LITRO)",
+    "descripcion": "Cerveza nacional",
+    "precio": 4.5,
+    "orden": 7
+  },
+  {
+    "id": "cusquena-negra",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "CUSQUEÑA NEGRA",
+    "descripcion": "Cerveza peruana oscura",
+    "precio": 3,
+    "orden": 8
+  },
+  {
+    "id": "cusquena-de-trigo",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "CUSQUEÑA DE TRIGO",
+    "descripcion": "Cerveza peruana de trigo",
+    "precio": 3,
+    "orden": 9
+  },
+  {
+    "id": "cusquena-dorada",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "CUSQUEÑA DORADA",
+    "descripcion": "Cerveza peruana rubia",
+    "precio": 3,
+    "orden": 10
+  },
+  {
+    "id": "cristal",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "CRISTAL",
+    "descripcion": "Cerveza peruana clásica",
+    "precio": 3,
+    "orden": 11
+  },
+  {
+    "id": "pilsen-callao",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "PILSEN CALLAO",
+    "descripcion": "Cerveza peruana tradicional",
+    "precio": 3,
+    "orden": 12
+  },
+  {
+    "id": "agua",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "AGUA",
+    "descripcion": "Agua purificada",
+    "precio": 1,
+    "orden": 13
+  },
+  {
+    "id": "batido-de-mora",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "BATIDO DE MORA",
+    "descripcion": "Bebida natural de mora",
+    "precio": 2.5,
+    "orden": 14
+  },
+  {
+    "id": "batido-de-fresa",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "BATIDO DE FRESA",
+    "descripcion": "Bebida natural de fresa",
+    "precio": 2.5,
+    "orden": 15
+  },
+  {
+    "id": "batido-de-guanabana",
+    "categoria": "bebidas",
+    "categoria_nombre": "Bebidas",
+    "nombre": "BATIDO DE GUANÁBANA",
+    "descripcion": "Bebida cremosa de guanábana",
+    "precio": 2.5,
+    "orden": 16
+  },
+  {
+    "id": "arroz",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "ARROZ",
+    "descripcion": "Porción de arroz blanco",
+    "precio": 2,
+    "orden": 1
+  },
+  {
+    "id": "porcion-de-choclo",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "PORCIÓN DE CHOCLO",
+    "descripcion": "Choclo cocido tradicional",
+    "precio": 2,
+    "orden": 2
+  },
+  {
+    "id": "porcion-de-camote",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "PORCIÓN DE CAMOTE",
+    "descripcion": "Camote cocido o frito",
+    "precio": 1.5,
+    "orden": 3
+  },
+  {
+    "id": "porcion-de-yuca-frita",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "PORCIÓN DE YUCA FRITA",
+    "descripcion": "Yuca dorada y crujiente",
+    "precio": 3.5,
+    "orden": 4
+  },
+  {
+    "id": "porcion-de-tostado",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "PORCIÓN DE TOSTADO",
+    "descripcion": "Maíz tostado tradicional",
+    "precio": 2.5,
+    "orden": 5
+  },
+  {
+    "id": "porcion-de-chifle",
+    "categoria": "porciones",
+    "categoria_nombre": "Porciones",
+    "nombre": "PORCIÓN DE CHIFLE",
+    "descripcion": "Plátano frito crocante",
+    "precio": 2.5,
+    "orden": 6
+  }
+]
