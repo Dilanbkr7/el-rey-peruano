@@ -17,17 +17,35 @@ export default async function Inicio() {
 
   return (
     <>
-      {/* PORTADA: ceviche mixto */}
-      <section className="relative isolate overflow-hidden">
-        <Foto nombre="marco-ceviches" alt="" sizes="100vw" prioridad className="absolute inset-0 -z-20 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/55 to-fondo lg:bg-gradient-to-r lg:from-black/85 lg:via-black/55 lg:to-black/30" />
-        <div className="contenedor grid items-center gap-6 pt-10 pb-14 md:pt-14 lg:min-h-[34rem] lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:py-16 xl:min-h-[38rem]">
-          <div className="text-center lg:text-left">
+      {/* PORTADA: arte original "Ceviche Mixto" completo, plato debajo y el texto después */}
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,rgba(210,173,91,.10),transparent_60%)]">
+        <div className="contenedor grid items-center gap-2 pt-6 pb-12 md:pt-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-12 lg:py-14">
+          <div className="relative order-1 mb-[15%] lg:order-2 lg:mb-[14%]">
+            <div className="overflow-hidden rounded-2xl border border-linea shadow-2xl shadow-black/60 md:rounded-3xl">
+              <Foto
+                nombre="portada-ceviche"
+                alt=""
+                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 55vw, 100vw"
+                prioridad
+                className="block aspect-[2048/1156] h-auto w-full object-cover"
+              />
+            </div>
+            <div className="absolute top-[72%] left-1/2 w-[50%] -translate-x-1/2">
+              <Foto
+                nombre="plato-ceviche"
+                alt="Plato de ceviche mixto con camote, choclo y lechuga"
+                sizes="(min-width: 1024px) 340px, 50vw"
+                prioridad
+                className="h-auto w-full drop-shadow-[0_20px_25px_rgba(0,0,0,.7)]"
+              />
+            </div>
+          </div>
+          <div className="order-2 text-center lg:order-1 lg:text-left">
             <p className="antetitulo">Gastronomía peruana · Quito</p>
-            <h1 className="titulo-xl mt-4 text-balance">
+            <h1 className="sr-only lg:not-sr-only lg:titulo-xl lg:mt-4 lg:block">
               Ceviche <span className="text-oro">Mixto</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-lg text-pretty text-[0.95rem] leading-relaxed text-crema/85 md:text-base lg:mx-0">
+            <p className="mx-auto mt-4 max-w-lg text-pretty text-[0.95rem] leading-relaxed text-crema/85 md:text-base lg:mx-0 lg:mt-5">
               Ceviche Mixto preparado con pescado fresco, camarones, calamar y pulpo, marinados en jugo de limón recién
               exprimido, con el equilibrio perfecto entre acidez y frescura marina.
             </p>
@@ -39,16 +57,6 @@ export default async function Inicio() {
                 Ver menú
               </a>
             </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:max-w-none">
-            <div className="absolute inset-[12%] -z-10 rounded-full bg-oro/20 blur-3xl" />
-            <Foto
-              nombre="plato-ceviche"
-              alt="Plato de ceviche mixto con camote, choclo y lechuga"
-              sizes="(min-width: 1024px) 560px, (min-width: 640px) 512px, 90vw"
-              prioridad
-              className="h-auto w-full drop-shadow-[0_25px_35px_rgba(0,0,0,.6)]"
-            />
           </div>
         </div>
       </section>

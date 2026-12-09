@@ -22,6 +22,7 @@ export const IMAGENES: Record<string, { anchos: number[]; ancho: number; alto: n
   "marco-especialidades": { anchos: [480,768,1280,1920], ancho: 1920, alto: 813 },
   "marco-pollos": { anchos: [480,768,1280,1920], ancho: 1920, alto: 813 },
   "marco-porciones": { anchos: [480,768,1280,1920], ancho: 1920, alto: 814 },
+  "portada-ceviche": { anchos: [480,768,1280,2048], ancho: 2048, alto: 1156 },
   "plato-ceviche": { anchos: [480,768,1280], ancho: 1280, alto: 853 },
   "plato-pollo": { anchos: [480,768,1024], ancho: 1024, alto: 1024 },
 };
