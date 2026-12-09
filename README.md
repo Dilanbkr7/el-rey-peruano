@@ -40,6 +40,7 @@ Costo adicional previsto: **$0** dentro de los límites gratuitos de Supabase y 
 | `public/fonts/` | Tipografías |
 | `supabase/schema.sql` | Tablas, seguridad (RLS) y permiso **solo sobre la columna price** |
 | `supabase/seed.sql` | Productos y precios iniciales |
+| `supabase/instalar-todo.sql` | Todo lo anterior + permiso al dueño, en un solo archivo |
 | `scripts/create-owner.mjs` | Crea la cuenta del dueño en Supabase Auth |
 | `scripts/optimize-images.mjs` | Genera las variantes AVIF/WebP desde las fotos originales |
 | `scripts/clonar/` | Herramientas de la clonación: capturas del sitio original y el convertidor |
@@ -66,33 +67,20 @@ npm run dev
 ```
 Abre http://localhost:3000. Sin Supabase configurado ya se ve el sitio completo con los precios originales.
 
-### Paso 2 · Crear el proyecto en Supabase (gratis)
-1. Entra a https://supabase.com → **New project** (nombre: `el-rey-peruano`, región: la más cercana a Ecuador, p. ej. *East US*).
-2. **SQL Editor** → New query → pega todo `supabase/schema.sql` → **Run**.
-3. Otra query → pega `supabase/seed.sql` → **Run** (carga los 65 productos).
-4. **Authentication → Sign In / Providers → Email**: desactiva **"Allow new users to sign up"** (nadie más puede registrarse).
+### Paso 2 · Supabase (proyecto "El rey peruano" ya creado)
+1. **Authentication → Users → Add user → Create new user**: correo `elrey@peruano.com`, la contraseña del dueño,
+   y marca **Auto Confirm User**.
+2. **SQL Editor → New query** → pega todo `supabase/instalar-todo.sql` → **Run**.
+   Al final debe mostrar `productos = 65` y `propietarios = 1`. (Se puede ejecutar de nuevo sin romper nada.)
+3. **Authentication → Sign In / Providers → Email**: desactiva **"Allow new users to sign up"**.
 
 ### Paso 3 · Variables de entorno
-Copia `.env.example` como `.env.local` y llena:
-- `NEXT_PUBLIC_SUPABASE_URL` → Project Settings → Data API → *Project URL*
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` → Project Settings → API Keys → *Publishable key*
-  (si tu proyecto muestra *anon key*, usa `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
-
-La publishable/anon key es pública por diseño; la seguridad la dan las reglas de `schema.sql`.
+`.env.local` ya viene con la URL y la publishable key del proyecto (son públicas por diseño).
 **Nunca** pongas la *secret / service_role key* en `.env.local` ni en GitHub.
 
-### Paso 4 · Crear la cuenta del dueño
-En la terminal de VS Code (PowerShell), con la **secret key** solo para este comando:
-```powershell
-$env:SUPABASE_URL="https://TU-PROYECTO.supabase.co"
-$env:SUPABASE_SERVICE_ROLE_KEY="(secret key de Supabase)"
-$env:OWNER_EMAIL="(correo del dueño)"
-$env:OWNER_PASSWORD="(contraseña inicial)"
-npm run crear-dueno
-```
-Crea el usuario ya confirmado y lo registra como propietario. Si lo vuelves a ejecutar, actualiza la contraseña.
-Después cierra la terminal para que la clave no quede en memoria. Recomendado: cambiar la contraseña
-inicial antes de publicar (vuelve a ejecutar este paso con otra contraseña).
+### Paso 4 · (Opcional) Cambiar la contraseña del dueño más adelante
+Supabase → Authentication → Users → el usuario → *Reset password*, o con `npm run crear-dueno`
+(ver comentarios en `scripts/create-owner.mjs`).
 
 ### Paso 5 · Probar el panel
 `npm run dev` → http://localhost:3000/admin → entra con el correo del dueño → cambia un precio → **Guardar cambios**

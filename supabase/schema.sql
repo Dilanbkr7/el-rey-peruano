@@ -33,6 +33,7 @@ create table if not exists public.price_history (
   changed_by uuid,
   changed_at timestamptz not null default now()
 );
+create index if not exists price_history_product_idx on public.price_history (product_id);
 
 -- 4) Trigger: guarda quién y cuándo cambió el precio, y deja historial
 create or replace function public.products_before_update()
@@ -53,6 +54,8 @@ end;
 $$;
 
 drop trigger if exists trg_products_before_update on public.products;
+revoke execute on function public.products_before_update() from public, anon, authenticated;
+
 create trigger trg_products_before_update
 before update on public.products
 for each row execute function public.products_before_update();
@@ -65,7 +68,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select exists (select 1 from public.admins where user_id = auth.uid());
+  select exists (select 1 from public.admins where user_id = (select auth.uid()));
 $$;
 
 -- 6) Row Level Security
@@ -83,20 +86,20 @@ drop policy if exists "productos: propietario actualiza" on public.products;
 create policy "productos: propietario actualiza"
   on public.products for update
   to authenticated
-  using (public.es_propietario())
-  with check (public.es_propietario());
+  using ((select public.es_propietario()))
+  with check ((select public.es_propietario()));
 
 drop policy if exists "admins: ver mi fila" on public.admins;
 create policy "admins: ver mi fila"
   on public.admins for select
   to authenticated
-  using (user_id = auth.uid());
+  using (user_id = (select auth.uid()));
 
 drop policy if exists "historial: propietario lee" on public.price_history;
 create policy "historial: propietario lee"
   on public.price_history for select
   to authenticated
-  using (public.es_propietario());
+  using ((select public.es_propietario()));
 
 -- 7) Permisos por columna: el dueño SOLO puede modificar "price".
 --    Nadie (desde la web) puede crear ni borrar productos ni tocar admins.
