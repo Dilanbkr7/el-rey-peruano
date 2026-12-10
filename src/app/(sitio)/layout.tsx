@@ -4,6 +4,7 @@ import "./estilos.css";
 import Encabezado from "@/components/sitio/Encabezado";
 import PieDePagina from "@/components/sitio/PieDePagina";
 import WhatsAppFlotante from "@/components/sitio/WhatsAppFlotante";
+import Suspendido from "@/components/sitio/Suspendido";
 import { SITIO } from "@/lib/sitio";
 
 export const metadata: Metadata = {
@@ -39,7 +40,20 @@ const jsonLd = {
   ],
 };
 
+// Interruptor de suspensión: en Cloudflare → Worker → Settings → Variables,
+// SITIO_SUSPENDIDO = si  (bórrala o pon "no" para reactivar). No hace falta volver a desplegar.
+const suspendido = () => process.env.SITIO_SUSPENDIDO?.trim().toLowerCase() === "si";
+
 export default function SitioLayout({ children }: { children: React.ReactNode }) {
+  if (suspendido()) {
+    return (
+      <html lang="es">
+        <body className="min-h-dvh">
+          <Suspendido />
+        </body>
+      </html>
+    );
+  }
   return (
     <html lang="es">
       <body className="min-h-dvh">
