@@ -5,6 +5,7 @@ import { obtenerPlatos, formatoPrecio, type Plato } from "@/lib/precios";
 import { CATEGORIAS, categoria, enlaceWhatsApp } from "@/lib/sitio";
 import BandaTitulo from "./BandaTitulo";
 import { IconoWhatsApp } from "./Iconos";
+import Precio from "./Precio";
 
 function TarjetaPlato({ p }: { p: Plato }) {
   const precio = formatoPrecio(p.precio);
@@ -15,8 +16,8 @@ function TarjetaPlato({ p }: { p: Plato }) {
         <h3 className="text-[0.95rem] font-semibold tracking-wide text-crema uppercase">{p.nombre}</h3>
         <p className="mt-1 text-sm leading-relaxed text-suave">{p.descripcion}</p>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-2">
-        <span className="font-serif text-xl text-oro sm:text-2xl">{precio}</span>
+      <div className="flex shrink-0 flex-col items-end gap-2.5 border-l border-linea pl-4 sm:pl-5">
+        <Precio valor={p.precio} className="text-[1.75rem] sm:text-[2rem]" />
         <a
           href={enlaceWhatsApp(mensaje)}
           target="_blank"
