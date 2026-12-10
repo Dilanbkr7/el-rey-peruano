@@ -17,46 +17,54 @@ export default async function Inicio() {
 
   return (
     <>
-      {/* PORTADA: arte original "Ceviche Mixto" completo, plato debajo y el texto después */}
-      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,rgba(210,173,91,.10),transparent_60%)]">
-        <div className="contenedor grid items-center gap-2 pt-6 pb-12 md:pt-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-12 lg:py-14">
-          <div className="relative order-1 mb-[15%] lg:order-2 lg:mb-[14%]">
-            <div className="overflow-hidden rounded-2xl border border-linea shadow-2xl shadow-black/60 md:rounded-3xl">
-              <Foto
-                nombre="portada-ceviche"
-                alt=""
-                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 55vw, 100vw"
-                prioridad
-                className="block aspect-[2048/1156] h-auto w-full object-cover"
-              />
-            </div>
-            <div className="absolute top-[72%] left-1/2 w-[50%] -translate-x-1/2">
-              <Foto
-                nombre="plato-ceviche"
-                alt="Plato de ceviche mixto con camote, choclo y lechuga"
-                sizes="(min-width: 1024px) 340px, 50vw"
-                prioridad
-                className="h-auto w-full drop-shadow-[0_20px_25px_rgba(0,0,0,.7)]"
-              />
-            </div>
+      {/* PORTADA: igual que el sitio original. Arte "Ceviche Mixto" de fondo, plato al centro,
+          dos fotos redondas a los lados y, debajo, el texto y el botón Comprar. */}
+      <section className="relative isolate overflow-hidden bg-[#0b0b0a]">
+        <h1 className="sr-only">Ceviche Mixto · El Rey Peruano</h1>
+        <div className="relative mx-auto aspect-square w-full max-w-5xl overflow-hidden sm:aspect-[16/10] md:aspect-[2048/980] md:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+          <Foto
+            nombre="portada-ceviche"
+            alt=""
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            prioridad
+            className="absolute inset-0 size-full object-cover object-top"
+          />
+          <div className="absolute top-[30%] left-1/2 w-[58%] -translate-x-1/2 sm:top-[29%] sm:w-[40%] md:top-[33%] md:w-[36%]">
+            <Foto
+              nombre="plato-ceviche"
+              alt="Plato de ceviche mixto con camote, choclo y lechuga"
+              sizes="(min-width: 1024px) 370px, (min-width: 640px) 40vw, 58vw"
+              prioridad
+              className="h-auto w-full drop-shadow-[0_20px_25px_rgba(0,0,0,.7)]"
+            />
           </div>
-          <div className="order-2 text-center lg:order-1 lg:text-left">
-            <p className="antetitulo">Gastronomía peruana · Quito</p>
-            <h1 className="sr-only lg:not-sr-only lg:titulo-xl lg:mt-4 lg:block">
-              Ceviche <span className="text-oro">Mixto</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-lg text-pretty text-[0.95rem] leading-relaxed text-crema/85 md:text-base lg:mx-0 lg:mt-5">
-              Ceviche Mixto preparado con pescado fresco, camarones, calamar y pulpo, marinados en jugo de limón recién
-              exprimido, con el equilibrio perfecto entre acidez y frescura marina.
-            </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/ceviches" className="boton boton-oro">
-                Comprar <IconoFlecha className="size-4" />
-              </Link>
-              <a href="#menu" className="boton boton-borde">
-                Ver menú
-              </a>
-            </div>
+          <div className="absolute top-[52%] left-[4%] w-[21%] sm:w-[16%] md:top-[53%] md:left-[9%] md:w-[13%]">
+            <Foto
+              nombre="circulo-ceviche-1"
+              alt="Ceviche de pescado de cerca"
+              sizes="(min-width: 768px) 140px, 21vw"
+              className="aspect-square h-auto w-full rounded-full border-2 border-black/60 object-cover shadow-xl shadow-black/60"
+            />
+          </div>
+          <div className="absolute top-[52%] right-[4%] w-[21%] sm:w-[16%] md:top-[53%] md:right-[9%] md:w-[13%]">
+            <Foto
+              nombre="circulo-ceviche-2"
+              alt="Ceviche mixto servido"
+              sizes="(min-width: 768px) 140px, 21vw"
+              className="aspect-square h-auto w-full rounded-full border-2 border-black/60 object-cover shadow-xl shadow-black/60"
+            />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-b from-transparent to-[#0b0b0a]" />
+        </div>
+        <div className="contenedor relative z-10 -mt-12 pb-12 text-center sm:-mt-8 md:-mt-6 md:pb-14">
+          <p className="mx-auto max-w-2xl text-pretty text-[0.95rem] leading-relaxed text-crema/90 md:text-lg">
+            Ceviche Mixto preparado con pescado fresco, camarones, calamar y pulpo, marinados en jugo de limón recién
+            exprimido, con el equilibrio perfecto entre acidez y frescura marina.
+          </p>
+          <div className="mt-6 flex justify-center">
+            <Link href="/ceviches" className="boton border-2 border-oro px-10 text-crema hover:bg-oro hover:text-black">
+              Comprar
+            </Link>
           </div>
         </div>
       </section>

@@ -37,6 +37,8 @@ const LISTA = {
   "foto-sabores": ["sdda-UawQL6YgBQh3ACLe.jpg", [480, 768, 1280]],
   "foto-ceviche-vertical": ["gemini_generated_image_pavrqppavrqppavr-emtbV466Z4NCGqUV.png", [480, 768]],
   "portada-ceviche": ["ajisis-77D8TTlkR18jFv3m.png", [480, 768, 1280, 2048]],
+  "circulo-ceviche-1": ["pes-Nq7VBnG0s5a4bNgE.png", [240, 480], true],
+  "circulo-ceviche-2": ["chatgpt-image-19-mar-2026-15_08_27-YtuzWeRgh83uUkeg.png", [240, 480], "centre"],
   "plato-ceviche": ["nuevo-plato-xF1D7UHdb93O1rvb.png", [480, 768, 1280]],
   "plato-pollo": ["qwj-1-OqgEzmH8CMAk4PMT.png", [480, 768, 1024]],
   logo: ["logoperuano-4q3zi0R2zxedIHrd.png", [96, 192, 384]],

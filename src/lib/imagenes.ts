@@ -1,5 +1,7 @@
 // Generado a partir de public/img (ver scripts/optimize-images.mjs): anchos reales y tamaño mayor.
 export const IMAGENES: Record<string, { anchos: number[]; ancho: number; alto: number }> = {
+  "circulo-ceviche-1": { anchos: [240,480], ancho: 480, alto: 480 },
+  "circulo-ceviche-2": { anchos: [240,480], ancho: 480, alto: 480 },
   "fondo-pollo": { anchos: [480,768,1280,1920], ancho: 1920, alto: 1280 },
   "foto-ceviche": { anchos: [480,768,1280], ancho: 1280, alto: 853 },
   "foto-ceviche-cerca": { anchos: [480,768,1248], ancho: 1248, alto: 832 },
